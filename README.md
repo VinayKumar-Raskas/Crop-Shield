@@ -27,6 +27,18 @@ CropShield is a state-of-the-art agricultural platform designed to empower farme
 
 ---
 
+## ⚙️ How It Works (The Process)
+
+1. **Upload & Analyze**: Farmers snap a picture of a diseased crop leaf or input their field parameters (temperature, humidity, soil type).
+2. **AI Processing**: 
+   - **Computer Vision** analyzes the visual data for disease markers.
+   - **Machine Learning (XGBoost)** processes environmental data to calculate pest outbreak probabilities.
+3. **Transparent Insights**: The engine uses **SHAP Explainability** to explain exactly *why* a risk is high (e.g., "High humidity and low wind are causing the risk"), building trust with the farmer.
+4. **Multilingual Audio Delivery**: The diagnosis and actionable remedies are translated and read aloud in the farmer's native regional language (Hindi, Telugu, Tamil, etc.) using Google TTS AI.
+5. **Community GIS Mapping**: Sourced data is anonymized and pinned on a live interactive map, allowing neighboring farmers to monitor regional outbreak trends in real-time.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend:** React, Vite, Tailwind CSS, Framer Motion, Leaflet, Lucide Icons
@@ -38,36 +50,6 @@ CropShield is a state-of-the-art agricultural platform designed to empower farme
 ## 🚀 Live Demo
 
 Try CropShield now: **[https://crop-shield-mmwy.onrender.com](https://crop-shield-mmwy.onrender.com)**
-
----
-
-## 💻 Local Development
-
-Want to run CropShield on your own machine?
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/VinayKumar-Raskas/Crop-Shield.git
-cd Crop-Shield
-```
-
-### 2. Install dependencies
-```bash
-npm install
-```
-
-### 3. Set up environment variables
-Create a `.env` file in the root directory:
-```env
-VITE_API_URL=http://localhost:5000
-```
-
-### 4. Run the development server
-```bash
-npm run dev
-```
-
-Your app will be running at `http://localhost:5173`.
 
 ---
 
