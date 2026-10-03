@@ -1,32 +1,97 @@
-# React + TypeScript + Vite
+<div align="center">
+  <img src="public/og-image.png" alt="CropShield Logo" width="100%" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+  # 🌿 CropShield
 
-Currently, two official plugins are available:
+  **AI-Powered Crop Disease Detection & Pest Risk Engine for Smart Agriculture**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-crop--shield--mmwy.onrender.com-success?style=for-the-badge&logo=render)](https://crop-shield-mmwy.onrender.com)
+  [![React](https://img.shields.io/badge/React-18.3-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
+  [![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+</div>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📖 About CropShield
 
-## Expanding the Oxlint configuration
+CropShield is a state-of-the-art agricultural platform designed to empower farmers with AI-driven insights. It helps detect crop diseases from photos, predict pest risks using machine learning models (XGBoost & SHAP), monitor regional outbreaks on an interactive GIS map, and provides multilingual voice guidance tailored for Indian farmers.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## ✨ Key Features
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- **🔍 AI Crop Disease Detection:** Upload a photo of a leaf, and the AI instantly diagnoses the disease and provides actionable remedies.
+- **🛡️ Pest Risk Engine:** Predicts the likelihood of pest outbreaks based on weather data, crop type, and soil conditions using XGBoost and SHAP explainability.
+- **🗺️ Interactive GIS Map:** Visualizes regional crop health and outbreak data in real-time using Leaflet and OpenStreetMap.
+- **🗣️ Multilingual Voice Guidance:** Accessible to everyone. Supports English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, and Punjabi with text-to-speech AI guidance.
+- **⚡ Fast & Responsive:** Built as a modern PWA (Progressive Web App) with React + Vite, ensuring it works seamlessly on low-end devices and poor network connections.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React, Vite, Tailwind CSS, Framer Motion, Leaflet, Lucide Icons
+- **Backend/AI (Integration):** REST APIs for ML Models, Google Text-to-Speech
+- **Deployment:** Render (Fullstack Auto-Deploy)
+
+---
+
+## 🚀 Live Demo
+
+Try CropShield now: **[https://crop-shield-mmwy.onrender.com](https://crop-shield-mmwy.onrender.com)**
+
+---
+
+## 💻 Local Development
+
+Want to run CropShield on your own machine?
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/VinayKumar-Raskas/Crop-Shield.git
+cd Crop-Shield
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Set up environment variables
+Create a `.env` file in the root directory:
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+### 4. Run the development server
+```bash
+npm run dev
+```
+
+Your app will be running at `http://localhost:5173`.
+
+---
+
+## 📈 Search Engine Optimization (SEO)
+
+CropShield is fully optimized for search engines and social media sharing. 
+- ✅ Structured Data (JSON-LD) for Google 
+- ✅ Open Graph Tags for rich previews on WhatsApp, Facebook, LinkedIn
+- ✅ Progressive Web App (PWA) compatible
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request if you want to improve CropShield.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+<div align="center">
+  <p>Built with ❤️ for Farmers</p>
+</div>
