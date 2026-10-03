@@ -48,6 +48,7 @@ class SpeechService {
   private availableVoices: SpeechSynthesisVoice[] = [];
   private currentAudio: HTMLAudioElement | null = null;
   private isAudioPlaying: boolean = false;
+  private isStopped: boolean = false; // Guard: prevents fallback from firing after intentional stop
   private recognition: any = null;
   private isListeningState: boolean = false;
 
@@ -142,8 +143,10 @@ class SpeechService {
     onEnd?: () => void,
     onError?: (err: string) => void
   ): boolean {
-    // Cancel any currently playing speech or audio
+    // Cancel any currently playing speech or audio, then immediately clear the stopped flag
+    // so the new speak() call can proceed normally
     this.stopSpeaking();
+    this.isStopped = false;
 
     // Clean text: strip markdown symbols, URLs, asterisks, formatting
     const cleanText = text
@@ -203,11 +206,13 @@ class SpeechService {
 
       utterance.onend = () => {
         this.currentUtterance = null;
-        if (onEnd) onEnd();
+        if (!this.isStopped && onEnd) onEnd();
       };
 
       utterance.onerror = (e) => {
         this.currentUtterance = null;
+        // 'interrupted' means stopSpeaking() was called intentionally — do NOT fall back or call onEnd
+        if (e.error === 'interrupted' || e.error === 'canceled' || this.isStopped) return;
         if (onError) onError(e.error || 'Speech error');
         else if (onEnd) onEnd();
       };
@@ -227,6 +232,9 @@ class SpeechService {
     onEnd?: () => void,
     onError?: (err: string) => void
   ): boolean {
+    // If stop was requested before this fallback fired, abort immediately
+    if (this.isStopped) return false;
+
     try {
       const googleLang = GOOGLE_TTS_LANG_MAP[lang] || 'en';
       const apiBase = (
@@ -243,10 +251,11 @@ class SpeechService {
       audio.onended = () => {
         this.isAudioPlaying = false;
         this.currentAudio = null;
-        if (onEnd) onEnd();
+        if (!this.isStopped && onEnd) onEnd();
       };
 
       audio.onerror = (e) => {
+        if (this.isStopped) return; // Intentionally stopped — ignore error
         console.warn('[SpeechService] Backend audio stream error, falling back:', e);
         this.isAudioPlaying = false;
         this.currentAudio = null;
@@ -257,6 +266,7 @@ class SpeechService {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch((err) => {
+          if (this.isStopped) return; // Intentionally stopped — ignore
           console.warn('[SpeechService] Audio play was interrupted or blocked:', err);
           this.isAudioPlaying = false;
           this.currentAudio = null;
@@ -276,6 +286,9 @@ class SpeechService {
    * Stop any playing audio or synthesis immediately
    */
   public stopSpeaking(): void {
+    // Set the stopped guard FIRST so all error/end callbacks know not to fire fallbacks
+    this.isStopped = true;
+
     if (this.synth) {
       try {
         this.synth.cancel();
@@ -295,6 +308,9 @@ class SpeechService {
       this.currentAudio = null;
       this.isAudioPlaying = false;
     }
+
+    // Reset the stopped guard after a tick so future speak() calls work normally
+    setTimeout(() => { this.isStopped = false; }, 100);
   }
 
   /**
