@@ -1,6 +1,10 @@
 // CropShield AI - Typed Frontend API Client
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api';
+const API_BASE = (
+  import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
+    ? import.meta.env.VITE_API_URL
+    : (import.meta.env.DEV ? 'http://localhost:5000' : '')
+) + '/api';
 
 function getAuthHeaders(): HeadersInit {
   const token = localStorage.getItem('cropshield_jwt_token');

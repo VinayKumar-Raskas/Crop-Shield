@@ -31,23 +31,38 @@ app.use((req, _res, next) => {
 // API Routes
 app.use('/api', apiRouter);
 
-// Root fallback
-app.get('/', (_req, res) => {
-  res.json({
-    name: 'CropShield AI API Backend',
-    version: '2.0.0',
-    status: 'online',
-    endpoints: {
-      health: '/api/health',
-      auth: '/api/auth',
-      dashboard: '/api/dashboard',
-      farms: '/api/farms',
-      crops: '/api/crops',
-      scans: '/api/scans',
-      notifications: '/api/notifications',
-    },
+import path from 'path';
+import fs from 'fs';
+
+// Serve frontend static assets if dist exists
+const distPath = path.resolve(process.cwd(), 'dist');
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
+    res.sendFile(path.join(distPath, 'index.html'));
   });
-});
+} else {
+  // Root fallback for API-only mode
+  app.get('/', (_req, res) => {
+    res.json({
+      name: 'CropShield AI API Backend',
+      version: '2.0.0',
+      status: 'online',
+      endpoints: {
+        health: '/api/health',
+        auth: '/api/auth',
+        dashboard: '/api/dashboard',
+        farms: '/api/farms',
+        crops: '/api/crops',
+        scans: '/api/scans',
+        notifications: '/api/notifications',
+      },
+    });
+  });
+}
 
 // Start Server
 app.listen(PORT, async () => {

@@ -561,7 +561,11 @@ Top recommended crops for planting in October for ${ctx.location}:
 // Backend Proxied Adapter (Zero Client-Side API Keys)
 class BackendAssistantAdapter implements IAssistantService {
   private demoFallback = new DemoAssistantAdapter();
-  private apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/assistant/chat';
+  private apiUrl = (
+    import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
+      ? import.meta.env.VITE_API_URL
+      : (import.meta.env.DEV ? 'http://localhost:5000' : '')
+  ) + '/api/assistant/chat';
 
   public getDefaultContext(): FarmAssistantContext {
     return this.demoFallback.getDefaultContext();

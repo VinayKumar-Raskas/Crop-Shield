@@ -229,7 +229,11 @@ class SpeechService {
   ): boolean {
     try {
       const googleLang = GOOGLE_TTS_LANG_MAP[lang] || 'en';
-      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const apiBase = (
+        import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
+          ? import.meta.env.VITE_API_URL
+          : (import.meta.env.DEV ? 'http://localhost:5000' : '')
+      );
       const audioUrl = `${apiBase}/api/assistant/tts?lang=${googleLang}&text=${encodeURIComponent(cleanText)}`;
 
       const audio = new Audio(audioUrl);
