@@ -7,7 +7,8 @@ import { checkDatabaseConnection } from './db';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
+const HOST = '0.0.0.0';
 
 // Middleware
 app.use(
@@ -65,10 +66,10 @@ if (fs.existsSync(distPath)) {
 }
 
 // Start Server
-app.listen(PORT, async () => {
+app.listen(PORT, HOST, async () => {
   console.log(`\n🌱 =================================================`);
-  console.log(`🚀 CropShield AI Server running on http://localhost:${PORT}`);
-  console.log(`📡 API Endpoints live under http://localhost:${PORT}/api`);
+  console.log(`🚀 CropShield AI Server running on http://${HOST}:${PORT}`);
+  console.log(`📡 API Endpoints live under http://${HOST}:${PORT}/api`);
   console.log(`🌱 =================================================\n`);
 
   await checkDatabaseConnection();
