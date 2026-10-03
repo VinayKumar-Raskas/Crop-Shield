@@ -1,0 +1,19 @@
+{
+  "name": "CropShield AI — Crop Intelligence & Pest Defense",
+  "short_name": "CropShield",
+  "description": "AI-powered crop disease diagnosis, predictive pest risk forecasting, and regional outbreak monitoring for smart agriculture.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#062417",
+  "theme_color": "#0c3826",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["agriculture", "productivity", "utilities"]
+}

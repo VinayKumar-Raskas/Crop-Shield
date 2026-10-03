@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <linearGradient id="avatarGreenBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="35%" stop-color="#10b981" />
+      <stop offset="75%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="64" cy="64" r="64" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circleClip)">
+    <!-- Agricultural Emerald Green Gradient Background -->
+    <rect width="128" height="128" fill="url(#avatarGreenBg)" />
+    <!-- Torso / Shoulders -->
+    <path d="M 64 68 C 43 68 24 79 19 106 C 29 119 45 128 64 128 C 83 128 99 119 109 106 C 104 79 85 68 64 68 Z" fill="#ffffff" />
+    <!-- Head -->
+    <circle cx="64" cy="46" r="22" fill="#ffffff" />
+  </g>
+</svg>

@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FARMER
+  AGRONOMIST
+  FPO_MANAGER
+  RESEARCHER
+}
+
+enum CropStage {
+  SEEDLING
+  VEGETATIVE
+  FLOWERING
+  FRUITING
+  MATURITY
+  HARVESTED
+}
+
+enum CropHealth {
+  HEALTHY
+  AT_RISK
+  INFECTED
+}
+
+enum PathogenType {
+  FUNGAL
+  BACTERIAL
+  VIRAL
+  PEST
+  NUTRITIONAL
+  HEALTHY
+}
+
+enum NotificationType {
+  WEATHER_ALERT
+  PEST_RISK
+  SPRAY_TIMING
+  DISEASE_DETECTION
+  COMMUNITY_UPDATE
+  SYSTEM
+}
+
+enum NotificationPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum RiskLevel {
+  SAFE
+  ATTENTION
+  CRITICAL
+}
+
+model User {
+  id                 String          @id @default(uuid())
+  name               String
+  email              String?         @unique
+  phone              String?         @unique
+  passwordHash       String
+  role               Role            @default(FARMER)
+  avatarUrl          String?
+  preferredLanguage  String          @default("en")
+  farmerModeEnabled  Boolean         @default(false)
+  isOnboarded        Boolean         @default(false)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  profile            FarmerProfile?
+  farms              Farm[]
+  scans              ScanHistory[]
+  notifications      Notification[]
+}
+
+model FarmerProfile {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  kisanCreditCard  String?
+  experienceYears  Int      @default(5)
+  education        String?
+  emergencyPhone   String?
+  alertChannel     String   @default("whatsapp")
+  voiceLanguage    String   @default("en")
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Farm {
+  id               String               @id @default(uuid())
+  userId           String
+  name             String
+  location         String
+  latitude         Float                @default(9.17)
+  longitude        Float                @default(77.87)
+  totalAcreage     Float                @default(5.0)
+  soilType         String               @default("Black Cotton Soil")
+  irrigationType   String               @default("Drip Irrigation")
+  elevationMeters  Float                @default(120.0)
+  notes            String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  user             User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crops            Crop[]
+  weatherRecords   WeatherRecord[]
+  pestAssessments  PestRiskAssessment[]
+}
+
+model Crop {
+  id              String       @id @default(uuid())
+  farmId          String
+  name            String
+  scientificName  String?
+  variety         String?      @default("Hybrid F1")
+  stage           CropStage    @default(VEGETATIVE)
+  healthStatus    CropHealth   @default(HEALTHY)
+  acreage         Float        @default(2.5)
+  plantingDate    DateTime     @default(now())
+  expectedHarvest DateTime?
+  notes           String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  scans           ScanHistory[]
+}
+
+model ScanHistory {
+  id                     String        @id @default(uuid())
+  userId                 String
+  cropId                 String?
+  imageUrl               String
+  leafBoundingBox        String?
+  diseaseName            String
+  diseaseScientificName  String?
+  pathogenType           PathogenType  @default(FUNGAL)
+  confidence             Float
+  severityPercent        Float
+  gradCamOverlayUrl      String?
+  gradCamHeatmapData     String?
+  shapFeaturesJson       String?
+  symptomsJson           String?
+  organicRemediesJson    String?
+  chemicalTreatmentsJson String?
+  isDemo                 Boolean       @default(false)
+  createdAt              DateTime      @default(now())
+
+  user                   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crop                   Crop?         @relation(fields: [cropId], references: [id], onDelete: SetNull)
+}
+
+model Notification {
+  id           String                @id @default(uuid())
+  userId       String
+  title        String
+  message      String
+  type         NotificationType      @default(PEST_RISK)
+  priority     NotificationPriority  @default(MEDIUM)
+  isRead       Boolean               @default(false)
+  actionUrl    String?
+  metadataJson String?
+  createdAt    DateTime              @default(now())
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WeatherRecord {
+  id               String   @id @default(uuid())
+  farmId           String
+  temperature      Float
+  humidity         Float
+  rainfallMm       Float
+  windSpeedKmh     Float
+  pressureHpa      Float
+  uvIndex          Float
+  leafWetnessHours Float
+  recordedAt       DateTime @default(now())
+
+  farm             Farm     @relation(fields: [farmId], references: [id], onDelete: Cascade)
+}
+
+model PestRiskAssessment {
+  id                   String     @id @default(uuid())
+  farmId               String
+  cropName             String
+  pestName             String
+  riskScore            Float
+  riskLevel            RiskLevel  @default(SAFE)
+  primaryDriversJson   String?
+  safeSprayWindowStart DateTime?
+  safeSprayWindowEnd   DateTime?
+  calculatedAt         DateTime   @default(now())
+
+  farm                 Farm       @relation(fields: [farmId], references: [id], onDelete: Cascade)
+}
